@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .models import AgentPlan, AgentRequest, PlannedStep, TaskDomain
+from .models import AgentPlan, AgentRequest, PlannedStep
 from .policy import assess_skill
 from .registry import SkillRegistry, ToolRegistry
 from .router import route_request
