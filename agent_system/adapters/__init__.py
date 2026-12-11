@@ -1,0 +1,1 @@
+"""Provider adapters. Implementations must use authorized APIs or connected plugins."""
