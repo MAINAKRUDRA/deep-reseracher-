@@ -68,5 +68,8 @@ class AgentOrchestrator:
             status="planned" if results else "needs_configuration",
             plan=plan,
             steps=results,
-            summary="Task routed and plan generated. Connect adapters and skill executors to perform live work.",
+            summary=(
+                "Task routed and plan generated. Connect adapters and skill executors "
+                "to perform live work."
+            ),
         )
