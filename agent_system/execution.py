@@ -58,8 +58,10 @@ class SkillExecutor:
                 warnings.append(message + type(last_error).__name__)
                 if self.policy.stop_on_error:
                     return StepResult(step.skill_name, "failed", outputs, evidence, warnings)
-        return StepResult(step.skill_name, "completed" if outputs else "failed",
-            outputs, evidence, warnings)
+        status = "completed" if outputs else (
+            "needs_configuration" if warnings else "failed"
+        )
+        return StepResult(step.skill_name, status, outputs, evidence, warnings)
 
     @staticmethod
     def _select_action(adapter: Any, step: Any) -> str | None:
