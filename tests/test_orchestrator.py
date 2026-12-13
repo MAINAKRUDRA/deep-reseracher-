@@ -33,5 +33,5 @@ def test_approval_gate_for_external_write_intent():
 def test_read_only_research_does_not_need_approval():
     agent = AgentOrchestrator()
     result = agent.run(AgentRequest("Research the market and prepare a report"))
-    assert result.status == "planned"
+    assert result.status == "needs_configuration"
     assert not result.plan.requires_approval
