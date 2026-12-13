@@ -51,7 +51,8 @@ class SkillExecutor:
                     if attempt + 1 < self.policy.max_attempts:
                         continue
             if last_error is not None:
-                warnings.append(f"{name} failed after {self.policy.max_attempts} attempt(s): {type(last_error).__name__}")
+                message = f"{name} failed after {self.policy.max_attempts} attempt(s): "
+                warnings.append(message + type(last_error).__name__)
                 if self.policy.stop_on_error:
                     return StepResult(step.skill_name, "failed", outputs, evidence, warnings)
         return StepResult(step.skill_name, "completed" if outputs else "failed",
