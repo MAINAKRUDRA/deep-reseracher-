@@ -13,7 +13,9 @@ The system is designed around an automatic orchestrator. A user describes an out
 - **Lead intelligence:** company/person discovery, qualification, enrichment, scoring, and export-ready records.
 - **Integrations:** adapter-based connectors for web search, Apollo, LinkedIn-compatible workflows, Justdial-compatible workflows, GitHub, and future plugins.
 - **Safe execution:** explicit approval before sending messages, changing external records, publishing, purchasing, or deploying.
-- **Reliability:** typed contracts, retries with limits, provenance, validation, audit events, and graceful fallbacks.
+- **Execution engine:** adapter-driven skill execution, bounded retries, structured outputs, evidence collection, and explicit failure states.
+- **Provider adapters:** configurable HTTPS JSON adapters for web search, Apollo, LinkedIn, and Justdial; credentials stay outside source control.
+- **Reliability:** typed contracts, provenance, validation, audit events, and graceful fallbacks.
 
 ## Integration policy
 
@@ -46,7 +48,7 @@ Result / report / audit trail
 
 ## Repository status
 
-This repository is being initialized in small, reviewable phases. The first implementation phase establishes the architecture, contracts, provider boundaries, safety policy, and tests. Provider-specific live integrations require valid credentials and must be tested against their official interfaces.
+This repository is being initialized in small, reviewable phases. The first implementation phase establishes the architecture, contracts, provider boundaries, safety policy, and tests. Provider-specific live integrations require valid credentials and provider-confirmed endpoint contracts. See [docs/execution.md](docs/execution.md) for setup. The execution engine is implemented, but no provider is connected by default; missing configuration is reported rather than simulated.
 
 ## Development
 
