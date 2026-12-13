@@ -26,6 +26,9 @@ class SkillExecutor:
                 warnings=["No compatible tool is registered for this skill."])
         outputs, evidence, warnings = {}, [], []
         for name in step.tool_names:
+            if name not in self.tools.available():
+                warnings.append(f"{name}: adapter is not registered")
+                continue
             adapter = self.tools.get(name)
             action = self._select_action(adapter, step)
             if action is None:
@@ -62,11 +65,11 @@ class SkillExecutor:
     def _select_action(adapter: Any, step: Any) -> str | None:
         capabilities = tuple(getattr(adapter, "capabilities", ()))
         preferred = {
-            "deep-research": ("search", "research"),
+            "deep-research": ("research", "search"),
             "lead-discovery": ("company_search", "people_search", "search"),
             "sales-intelligence": ("company_search", "people_search", "search"),
             "repository-engineering": ("repository_read", "repository_write"),
-            "business-strategy": ("search", "research"),
+            "business-strategy": ("research", "search"),
             "workflow-automation": ("workflow",),
         }.get(step.skill_name, ())
         return next((item for item in preferred if item in capabilities), None)
